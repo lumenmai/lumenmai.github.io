@@ -5,9 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ArisStudio — 碧蓝档案同人剧情播放器</title>
 <meta name="description" content="Windows 端碧蓝档案同人剧情播放器，还原游戏内的对话排版、Spine 立绘演出、转场与音画节奏。配套 KeiEditor 可视化分镜编辑器，读写同一份 UTF-8 .txt 剧本。">
-<link rel="icon" type="image/png" href="assets/icon-aris.png">
+<link rel="dns-prefetch" href="https://cos.harrypan.cn">
+<link rel="preconnect" href="https://cos.harrypan.cn" crossorigin>
+<link rel="icon" type="image/png" href="https://cos.harrypan.cn/lumenmai/assets/icon-aris.png">
 <script>
 (function () {
+  var cosPrefix = "https://cos.harrypan.cn/lumenmai/";
+  document.addEventListener("error", function (e) {
+    var img = e.target;
+    if (!img || img.tagName !== "IMG") return;
+    if (img.getAttribute("data-fallback-applied") === "1") return;
+    var cur = img.getAttribute("src") || "";
+    if (cur.indexOf(cosPrefix + "assets/") === 0) {
+      img.setAttribute("data-fallback-applied", "1");
+      img.setAttribute("src", cur.slice(cosPrefix.length));
+    }
+  }, true);
   var d = document.documentElement;
   try {
     var saved = localStorage.getItem("as_theme_v3");
@@ -1925,7 +1938,7 @@
   <div class="wrap topbar-inner">
     <a href="#/" class="brand" aria-label="ArisStudio 首页">
       <span class="brand-tile">
-        <img src="assets/icon-aris.png" width="128" height="128" alt="ArisStudio 图标">
+        <img src="https://cos.harrypan.cn/lumenmai/assets/icon-aris.png" width="128" height="128" alt="ArisStudio 图标">
       </span>
       <span class="brand-name">Aris<em>Studio</em></span>
     </a>
@@ -2005,10 +2018,10 @@
             <span class="vf-tick br"></span>
             <div class="stage-viewport-wrap">
               <div class="stage-viewport" id="stageViewport" title="点击放大查看实机画面">
-                <img class="stage-slide active" src="assets/scene-01.webp" width="1600" height="900" fetchpriority="high" decoding="async" alt="爱丽丝深夜对话与爱心情绪气泡实景">
-                <img class="stage-slide" data-src="assets/scene-02.webp" width="1600" height="900" decoding="async" alt="夏莱办公室问候实景">
-                <img class="stage-slide" data-src="assets/scene-03.webp" width="1600" height="900" decoding="async" alt="三人同屏对话与站位聚焦实景">
-                <img class="stage-slide" data-src="assets/scene-04.webp" width="1600" height="900" decoding="async" alt="双分支选项实景">
+                <img class="stage-slide active" src="https://cos.harrypan.cn/lumenmai/assets/scene-01.webp" width="1600" height="900" fetchpriority="high" decoding="async" alt="爱丽丝深夜对话与爱心情绪气泡实景">
+                <img class="stage-slide" data-src="https://cos.harrypan.cn/lumenmai/assets/scene-02.webp" width="1600" height="900" decoding="async" alt="夏莱办公室问候实景">
+                <img class="stage-slide" data-src="https://cos.harrypan.cn/lumenmai/assets/scene-03.webp" width="1600" height="900" decoding="async" alt="三人同屏对话与站位聚焦实景">
+                <img class="stage-slide" data-src="https://cos.harrypan.cn/lumenmai/assets/scene-04.webp" width="1600" height="900" decoding="async" alt="双分支选项实景">
               </div>
 
               <div class="stage-bar">
@@ -2119,7 +2132,7 @@
         <span class="sec-tag"><span>Visual Storyboard Editor</span></span>
         <div class="page-head-brand">
           <div class="ke-icon-badge">
-            <img src="assets/icon-kei.png" width="128" height="128" alt="KeiEditor 蓝色 K 图标">
+            <img src="https://cos.harrypan.cn/lumenmai/assets/icon-kei.png" width="128" height="128" alt="KeiEditor 蓝色 K 图标">
           </div>
           <div>
             <h1 class="page-title ke-title" tabindex="-1"><span class="ke-title-brand">KeiEditor</span><span class="ke-title-sep"> · </span><span class="ke-title-sub">可视化分镜编辑器</span></h1>
@@ -2158,20 +2171,20 @@
             </div>
 
             <div class="wb-viewport" id="wbViewport" title="点击放大查看高清截图">
-              <img class="wb-img active" data-wb-img="blockly-light" data-src="assets/wb-blockly-light.webp" width="1920" height="1017" decoding="async" alt="KeiEditor 浅色积木编排界面，显示 0 错误 0 提醒">
-              <img class="wb-img" data-wb-img="blockly-dark" data-src="assets/wb-blockly-dark.webp" width="1920" height="1017" decoding="async" alt="KeiEditor 深色积木编排界面，显示 0 错误 0 提醒">
-              <img class="wb-img" data-wb-img="toolbox-light" data-src="assets/wb-toolbox-light.webp" width="1920" height="1017" decoding="async" alt="KeiEditor 浅色主题分类积木栏展开">
-              <img class="wb-img" data-wb-img="toolbox-dark" data-src="assets/wb-toolbox-dark.webp" width="1920" height="1017" decoding="async" alt="KeiEditor 深色主题分类积木栏展开">
-              <img class="wb-img" data-wb-img="expr-light" data-src="assets/wb-expr-light.webp" width="1920" height="1017" decoding="async" alt="KeiEditor 浅色主题九宫格差分表情选图弹窗">
-              <img class="wb-img" data-wb-img="expr-dark" data-src="assets/wb-expr-dark.webp" width="1920" height="1017" decoding="async" alt="KeiEditor 九宫格差分表情选图弹窗">
-              <img class="wb-img" data-wb-img="diag-light" data-src="assets/wb-diag-light.webp" width="1920" height="1017" decoding="async" alt="KeiEditor 浅色主题实时诊断与快速修复">
-              <img class="wb-img" data-wb-img="diag-dark" data-src="assets/wb-diag-dark.webp" width="1920" height="1017" decoding="async" alt="KeiEditor 红色错误与黄色提醒诊断栏及快速修复按钮">
-              <img class="wb-img" data-wb-img="branch-light" data-src="assets/wb-branch-light.webp" width="1920" height="1017" decoding="async" alt="KeiEditor 浅色主题分支大纲双分支视图">
-              <img class="wb-img" data-wb-img="branch-dark" data-src="assets/wb-branch-dark.webp" width="1920" height="1017" decoding="async" alt="KeiEditor 深色主题分支大纲双分支视图">
-              <img class="wb-img" data-wb-img="split-light" data-src="assets/wb-split-light.webp" width="1920" height="1017" decoding="async" alt="KeiEditor 浅色主题双栏源码实时同步">
-              <img class="wb-img" data-wb-img="split-dark" data-src="assets/wb-split-dark.webp" width="1920" height="1017" decoding="async" alt="KeiEditor 双栏同步源码与积木联动界面">
-              <img class="wb-img" data-wb-img="export-light" data-src="assets/wb-export-light.webp" width="1920" height="1017" decoding="async" alt="KeiEditor 浅色主题离线导出 MP4 设置弹窗">
-              <img class="wb-img" data-wb-img="export-dark" data-src="assets/wb-export-dark.webp" width="1920" height="1017" decoding="async" alt="KeiEditor 离线导出 MP4 弹窗">
+              <img class="wb-img active" data-wb-img="blockly-light" data-src="https://cos.harrypan.cn/lumenmai/assets/wb-blockly-light.webp" width="1920" height="1017" decoding="async" alt="KeiEditor 浅色积木编排界面，显示 0 错误 0 提醒">
+              <img class="wb-img" data-wb-img="blockly-dark" data-src="https://cos.harrypan.cn/lumenmai/assets/wb-blockly-dark.webp" width="1920" height="1017" decoding="async" alt="KeiEditor 深色积木编排界面，显示 0 错误 0 提醒">
+              <img class="wb-img" data-wb-img="toolbox-light" data-src="https://cos.harrypan.cn/lumenmai/assets/wb-toolbox-light.webp" width="1920" height="1017" decoding="async" alt="KeiEditor 浅色主题分类积木栏展开">
+              <img class="wb-img" data-wb-img="toolbox-dark" data-src="https://cos.harrypan.cn/lumenmai/assets/wb-toolbox-dark.webp" width="1920" height="1017" decoding="async" alt="KeiEditor 深色主题分类积木栏展开">
+              <img class="wb-img" data-wb-img="expr-light" data-src="https://cos.harrypan.cn/lumenmai/assets/wb-expr-light.webp" width="1920" height="1017" decoding="async" alt="KeiEditor 浅色主题九宫格差分表情选图弹窗">
+              <img class="wb-img" data-wb-img="expr-dark" data-src="https://cos.harrypan.cn/lumenmai/assets/wb-expr-dark.webp" width="1920" height="1017" decoding="async" alt="KeiEditor 九宫格差分表情选图弹窗">
+              <img class="wb-img" data-wb-img="diag-light" data-src="https://cos.harrypan.cn/lumenmai/assets/wb-diag-light.webp" width="1920" height="1017" decoding="async" alt="KeiEditor 浅色主题实时诊断与快速修复">
+              <img class="wb-img" data-wb-img="diag-dark" data-src="https://cos.harrypan.cn/lumenmai/assets/wb-diag-dark.webp" width="1920" height="1017" decoding="async" alt="KeiEditor 红色错误与黄色提醒诊断栏及快速修复按钮">
+              <img class="wb-img" data-wb-img="branch-light" data-src="https://cos.harrypan.cn/lumenmai/assets/wb-branch-light.webp" width="1920" height="1017" decoding="async" alt="KeiEditor 浅色主题分支大纲双分支视图">
+              <img class="wb-img" data-wb-img="branch-dark" data-src="https://cos.harrypan.cn/lumenmai/assets/wb-branch-dark.webp" width="1920" height="1017" decoding="async" alt="KeiEditor 深色主题分支大纲双分支视图">
+              <img class="wb-img" data-wb-img="split-light" data-src="https://cos.harrypan.cn/lumenmai/assets/wb-split-light.webp" width="1920" height="1017" decoding="async" alt="KeiEditor 浅色主题双栏源码实时同步">
+              <img class="wb-img" data-wb-img="split-dark" data-src="https://cos.harrypan.cn/lumenmai/assets/wb-split-dark.webp" width="1920" height="1017" decoding="async" alt="KeiEditor 双栏同步源码与积木联动界面">
+              <img class="wb-img" data-wb-img="export-light" data-src="https://cos.harrypan.cn/lumenmai/assets/wb-export-light.webp" width="1920" height="1017" decoding="async" alt="KeiEditor 浅色主题离线导出 MP4 设置弹窗">
+              <img class="wb-img" data-wb-img="export-dark" data-src="https://cos.harrypan.cn/lumenmai/assets/wb-export-dark.webp" width="1920" height="1017" decoding="async" alt="KeiEditor 离线导出 MP4 弹窗">
               <div class="wb-caption-bar">
                 <div class="wb-caption-text">
                   <strong id="wbCapTitle">积木编排（浅色主题）</strong>
@@ -2299,7 +2312,7 @@
 
         <figure class="asset-stage" tabindex="0" data-lightbox data-caption="资源中心：检查已安装数量、按本剧本或全局缺失补齐素材，并管理代理与离线资源包">
           <div class="asset-modal-wrap">
-            <img data-src="assets/asset-rc-crop.webp" data-full-src="assets/asset-rc-full.webp" width="976" height="571" decoding="async" alt="KeiEditor 资源中心弹窗特写">
+            <img data-src="https://cos.harrypan.cn/lumenmai/assets/asset-rc-crop.webp" data-full-src="https://cos.harrypan.cn/lumenmai/assets/asset-rc-full.webp" width="976" height="571" decoding="async" alt="KeiEditor 资源中心弹窗特写">
           </div>
           <div class="asset-stage-overlay" aria-hidden="true">
             <span><strong>资源中心</strong> · 按需补齐与离线导入</span>
@@ -2315,7 +2328,7 @@
       <div class="wrap assets-split reverse">
         <figure class="asset-stage asset-stage--tall" tabindex="0" data-lightbox data-caption="导入自定义素材向导：支持 10 类自制素材，复制到 Extra/ 目录而不改动原始文件">
           <div class="asset-modal-wrap">
-            <img data-src="assets/asset-imp-crop.webp" data-full-src="assets/asset-imp-full.webp" width="766" height="681" decoding="async" alt="KeiEditor 导入自定义素材弹窗特写">
+            <img data-src="https://cos.harrypan.cn/lumenmai/assets/asset-imp-crop.webp" data-full-src="https://cos.harrypan.cn/lumenmai/assets/asset-imp-full.webp" width="766" height="681" decoding="async" alt="KeiEditor 导入自定义素材弹窗特写">
           </div>
           <div class="asset-stage-overlay" aria-hidden="true">
             <span><strong>导入自定义素材</strong> · 10 类向导一键同步</span>
@@ -2613,7 +2626,7 @@
       <div class="footer-brand">
         <a href="#/" class="brand" aria-label="返回 ArisStudio 首页">
           <span class="brand-tile">
-            <img src="assets/icon-aris.png" width="128" height="128" alt="ArisStudio 图标">
+            <img src="https://cos.harrypan.cn/lumenmai/assets/icon-aris.png" width="128" height="128" alt="ArisStudio 图标">
           </span>
           <span class="brand-name">Aris<em>Studio</em></span>
         </a>
