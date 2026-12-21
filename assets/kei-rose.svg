@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" width="34" height="34">
+  <defs>
+    <linearGradient id="pink" x2="100%" y2="100%">
+      <stop stop-color="#F2C5D7"/>
+      <stop offset="1" stop-color="#F8DAE4"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#pink)" fill-rule="evenodd" stroke="#CC92A9" stroke-width="0.55" stroke-linejoin="round" d="
+    M2 2 H22 Q23 2 23 3 V8 H32 Q33 8 33 9 V26 Q33 27 32 27
+    H17.5 Q16.5 27 16.5 26 V24 H15.5 V31 Q15.5 32 14.5 32 H6.5 Q5.5 32 5.5 31 V24 H2 Q1 24 1 23 V3 Q1 2 2 2 Z
+    M4 5 H12 V6.5 Q12 7 12.5 7 H17 Q17.5 7 17.5 6.5 V5 H20 V8 H17.5 Q16.5 8 16.5 9 V21 H15.5 V19 Q15.5 18 14.5 18 H6.5 Q5.5 18 5.5 19 V21 H4 Z
+    M18.5 10 H20 V21 H18.5 Z
+    M23 10 H31 V25 H18.5 V24 H22 Q23 24 23 23 Z
+    M7.5 20 H13.5 V21 H7.5 Z
+    M7.5 24 H13.5 V30 H7.5 Z
+    M25.5 2 H31.5 Q32 2 32 2.5 V6 Q32 6.5 31.5 6.5 H25.5 Q25 6.5 25 6 V2.5 Q25 2 25.5 2 Z
+    M26.5 3.5 H30.5 V5 H26.5 Z"/>
+</svg>
