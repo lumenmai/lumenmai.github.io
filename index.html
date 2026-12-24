@@ -15,6 +15,12 @@
     var img = e.target;
     if (!img || img.tagName !== "IMG") return;
     if (img.getAttribute("data-fallback-applied") === "1") return;
+    var fallback = img.getAttribute("data-fallback");
+    if (fallback) {
+      img.setAttribute("data-fallback-applied", "1");
+      img.setAttribute("src", fallback);
+      return;
+    }
     var cur = img.getAttribute("src") || "";
     if (cur.indexOf(cosPrefix + "assets/") === 0) {
       img.setAttribute("data-fallback-applied", "1");
@@ -761,37 +767,68 @@
   }
   .explore-card:hover .explore-go { color: var(--sky); }
 
-  /* Minimal Christmas Dec 25 Showcase Strip */
-  .xmas-strip {
-    margin: 10px 0 56px;
-    padding: 22px 28px;
-    background: var(--bg-subtle);
+  /* Bilibili Official Embed Showcase Section */
+  .bili-showcase {
+    margin: 34px 0 56px;
+    padding: 24px 26px 26px;
+    background: var(--bg-elev);
     border-left: 4px solid var(--mint);
     border-top: 1px solid var(--line);
     border-right: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 18px 28px;
-    flex-wrap: wrap;
+    box-shadow: var(--shadow-soft);
   }
-  .xmas-left { display: flex; align-items: center; gap: 16px; min-width: 0; }
-  .xmas-date {
+  .bili-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px 24px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .bili-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     font-family: var(--font-mono);
-    font-size: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--ink-3);
+    text-transform: uppercase;
+  }
+  .bili-kicker .sq {
+    width: 7px;
+    height: 7px;
+    background: var(--mint);
+    display: inline-block;
+    transform: skewX(-12deg);
+  }
+  .bili-head h3 {
+    font-size: 19px;
     font-weight: 800;
+    line-height: 1.3;
     letter-spacing: -0.02em;
     color: var(--ink);
-    padding: 7px 14px;
-    background: var(--bg-elev);
-    border: 1px solid var(--line-strong);
-    transform: skewX(-12deg);
-    flex-shrink: 0;
+    margin: 6px 0 4px;
   }
-  .xmas-date > span { transform: skewX(12deg); display: inline-block; }
-  .xmas-copy h3 { font-size: 16px; font-weight: 800; color: var(--ink); margin-bottom: 2px; }
-  .xmas-copy p { font-size: 13.5px; color: var(--ink-2); }
+  .bili-head p { font-size: 13.5px; color: var(--ink-2); }
+  .bili-player-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #0A111D;
+    border: 1px solid var(--line-strong);
+    overflow: hidden;
+  }
+  .bili-player-wrap iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
 
   /* ============================================================
      Page 2: KeiEditor Studio Band
@@ -1871,6 +1908,7 @@
     .stage-bar { grid-template-columns: 1fr; }
     .filmstrip-tabs { border-right: none; border-bottom: 1px solid rgba(255, 255, 255, 0.1); overflow-x: auto; -webkit-overflow-scrolling: touch; }
     .explore-grid { grid-template-columns: 1fr; }
+    .bili-showcase { padding: 20px 20px 22px; }
     .cmd-row { grid-template-columns: 1fr; gap: 10px; }
     .steps-ledger { grid-template-columns: 1fr; }
     .step-col { border-right: none; border-bottom: 1px solid var(--line-soft); padding: 22px 0; }
@@ -1921,7 +1959,8 @@
     .stage-meta-rail { font-size: 9.5px; letter-spacing: 0.06em; }
     .scene-tab { padding: 10px 11px; font-size: 12px; }
     .script-strip { padding: 9px 12px; }
-    .xmas-strip { padding: 18px 16px; }
+    .bili-showcase { padding: 16px 14px 18px; }
+    .bili-head h3 { font-size: 16.5px; }
     .wb-toolbar { padding-right: 10px; }
     .wb-tabs-wrap { flex: 1 1 100%; }
     .wb-tab { padding: 11px 12px; font-size: 12px; }
@@ -2021,10 +2060,10 @@
             <span class="vf-tick br"></span>
             <div class="stage-viewport-wrap">
               <div class="stage-viewport" id="stageViewport" title="点击放大查看实机画面">
-                <img class="stage-slide active" src="https://cos.harrypan.cn/lumenmai/assets/scene-01.webp" width="1600" height="900" fetchpriority="high" decoding="async" alt="爱丽丝深夜对话与爱心情绪气泡实景">
-                <img class="stage-slide" data-src="https://cos.harrypan.cn/lumenmai/assets/scene-02.webp" width="1600" height="900" decoding="async" alt="夏莱办公室问候实景">
-                <img class="stage-slide" data-src="https://cos.harrypan.cn/lumenmai/assets/scene-03.webp" width="1600" height="900" decoding="async" alt="三人同屏对话与站位聚焦实景">
-                <img class="stage-slide" data-src="https://cos.harrypan.cn/lumenmai/assets/scene-04.webp" width="1600" height="900" decoding="async" alt="双分支选项实景">
+                <img class="stage-slide active" src="https://cos.harrypan.cn/usr/uploads/2026/12/1487715145.webp" data-fallback="assets/scene-01.webp" width="1600" height="900" fetchpriority="high" decoding="async" alt="爱丽丝深夜对话实景">
+                <img class="stage-slide" data-src="https://cos.harrypan.cn/usr/uploads/2026/12/4211834385.webp" data-fallback="assets/scene-02.webp" width="1600" height="900" decoding="async" alt="夏莱办公室问候与情绪气泡实景">
+                <img class="stage-slide" data-src="https://cos.harrypan.cn/usr/uploads/2026/12/3228680241.webp" data-fallback="assets/scene-03.webp" width="1600" height="900" decoding="async" alt="三人同屏对话与站位聚焦实景">
+                <img class="stage-slide" data-src="https://cos.harrypan.cn/usr/uploads/2026/12/3029866504.webp" data-fallback="assets/scene-04.webp" width="1600" height="900" decoding="async" alt="双分支选项实景">
               </div>
 
               <div class="stage-bar">
@@ -2035,8 +2074,8 @@
                   <button type="button" class="scene-tab" role="tab" aria-selected="false" tabindex="-1" data-scene-btn="3"><span class="scene-num">04</span>分支选项</button>
                 </div>
                 <div class="script-strip">
-                  <code class="script-code" id="stageScriptText"><span class="kw">aris</span>(03, Heart): "所以，请陪爱丽丝走到最后吧，[CALLNAME]。"</code>
-                  <button type="button" class="mini-copy" id="stageCopyBtn" data-copy='aris(03, Heart): "所以，请陪爱丽丝走到最后吧，[CALLNAME]。"'>复制行</button>
+                  <code class="script-code" id="stageScriptText"><span class="kw">aris</span>(03, Heart): "像这样和[CALLNAME]在一起，爱丽丝觉得……比勇者们的篝火还要暖和。"</code>
+                  <button type="button" class="mini-copy" id="stageCopyBtn" data-copy='aris(03, Heart): "像这样和[CALLNAME]在一起，爱丽丝觉得……比勇者们的篝火还要暖和。"'>复制行</button>
                 </div>
               </div>
             </div>
@@ -2114,16 +2153,19 @@
         </a>
       </div>
 
-      <!-- Christmas Showcase Strip -->
-      <div class="xmas-strip" style="margin-top: 28px;">
-        <div class="xmas-left">
-          <div class="xmas-date"><span>12.25</span></div>
-          <div class="xmas-copy">
-            <h3>示例短片现已公开 ·《圣夜的二号玩家》</h3>
-            <p>使用 ArisStudio 与 KeiEditor 制作的完整同人短片现已上线 Bilibili，点击观看实际演出效果。</p>
+      <!-- Bilibili Official Embed Showcase -->
+      <div class="bili-showcase">
+        <div class="bili-head">
+          <div>
+            <div class="bili-kicker"><span class="sq"></span>SHOWCASE · 12.25 · BILIBILI</div>
+            <h3>《圣夜的二号玩家》— 平安夜，被爱丽丝借走了一整晚</h3>
+            <p>使用 ArisStudio 与 KeiEditor 制作的完整同人短片（离线视频导出直出），可直接播放或前往 B 站查看高清版。</p>
           </div>
+          <a class="skew-btn mint sm" href="https://www.bilibili.com/video/BV16bSHziEw3/" target="_blank" rel="noopener"><span>前往 B 站观看 ↗</span></a>
         </div>
-        <a class="skew-btn mint sm" href="https://www.bilibili.com/video/BV16bSHziEw3/" target="_blank" rel="noopener"><span>前往 B 站观看 ↗</span></a>
+        <div class="bili-player-wrap">
+          <iframe src="https://player.bilibili.com/player.html?isOutside=true&amp;aid=117836789848456&amp;bvid=BV16bSHziEw3&amp;cid=44716065365&amp;p=1&amp;autoplay=0&amp;high_quality=1" title="《圣夜的二号玩家》— ArisStudio 示例短片" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>
+        </div>
       </div>
     </div>
   </section>
@@ -3016,18 +3058,18 @@
   const SCENES = [
     {
       label: "FRAME 01 / 04 · 深夜对话",
-      code: 'aris(03, Heart): "所以，请陪爱丽丝走到最后吧，[CALLNAME]。"',
-      html: '<span class="kw">aris</span>(03, Heart): "所以，请陪爱丽丝走到最后吧，[CALLNAME]。"'
+      code: 'aris(03, Heart): "像这样和[CALLNAME]在一起，爱丽丝觉得……比勇者们的篝火还要暖和。"',
+      html: '<span class="kw">aris</span>(03, Heart): "像这样和[CALLNAME]在一起，爱丽丝觉得……比勇者们的篝火还要暖和。"'
     },
     {
       label: "FRAME 02 / 04 · 办公室问候",
-      code: 'aris(00, Respond, greeting): "[CALLNAME]，晚上好。"',
-      html: '<span class="kw">aris</span>(00, Respond, greeting): "[CALLNAME]，晚上好。"'
+      code: 'aris(03, Respond, greeting): "[CALLNAME]，晚上好。"',
+      html: '<span class="kw">aris</span>(03, Respond, greeting): "[CALLNAME]，晚上好。"'
     },
     {
       label: "FRAME 03 / 04 · 三人同屏",
-      code: 'midori(00, pos=f3): "姐姐，多带的手柄都接好了。这只归我。"',
-      html: '<span class="kw">midori</span>(00, pos=f3): "姐姐，多带的手柄都接好了。这只归我。"'
+      code: 'midori(03): "姐姐，手柄都接好了哟。这只归我。"',
+      html: '<span class="kw">midori</span>(03): "姐姐，手柄都接好了哟。这只归我。"'
     },
     {
       label: "FRAME 04 / 04 · 分支选项",
