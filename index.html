@@ -2283,7 +2283,7 @@
             </li>
             <li>
               <span class="li-num">03</span>
-              <div>点击表情即可看图选差分，台词输入框下方可一键插入玩家称呼、停顿等常用效果；鼠标移到按钮上即可查看说明。</div>
+              <div>点击表情即可看图选差分，台词输入框下方可一键插入玩家称呼、停顿与注音（<code class="inline">[ruby=...]</code>），并支持打字完继续（<code class="inline">tc</code>）、批量亮度控制与舞台拖拽取景；鼠标移到按钮上即可查看说明。</div>
             </li>
             <li>
               <span class="li-num">04</span>
@@ -2295,7 +2295,7 @@
 
       <div class="migrate-strip">
         <div>
-          <strong>迁移旧版工程：</strong>支持在右上角设置中一键将旧版 <code class="inline">.bablockly</code> 工程静态迁移为新版 <code class="inline">.txt</code> 剧本。
+          <strong>迁移旧版工程：</strong>支持在右上角设置中一键将旧版 <code class="inline">.bablockly</code> 工程静态迁移为新建的 <code class="inline">.txt</code> 剧本（不覆盖当前原稿）。
         </div>
         <a class="text-cta" href="#/assets">下一步：素材与导入 →</a>
       </div>
@@ -2439,7 +2439,7 @@
             <tr>
               <td>L2D / 视频 / 字体</td>
               <td><code class="inline">Extra/L2D/</code> · <code class="inline">Extra/Video/</code> · <code class="inline">Extra/Fonts/</code></td>
-              <td>视频默认补全 <code class="inline">.mp4</code>；字体支持 <code class="inline">.otf</code>、<code class="inline">.ttf</code>、<code class="inline">.ttc</code>（扫描第一层）。</td>
+              <td>视频默认补全 <code class="inline">.mp4</code>；字体支持 <code class="inline">.otf</code>、<code class="inline">.ttf</code>、<code class="inline">.ttc</code>（扫描第一层，亦支持放入 ZIP 自动导入字体文件）。</td>
             </tr>
           </tbody>
         </table>
@@ -2570,7 +2570,7 @@
       </div>
 
       <div class="cmd-meta-bar">
-        <span id="cmdCountLabel" aria-live="polite">第 1–6 条 · 共 23 条</span>
+        <span id="cmdCountLabel" aria-live="polite">第 1–6 条 · 共 26 条</span>
       </div>
 
       <div class="cmd-list" id="cmdList"></div>
@@ -3073,8 +3073,9 @@
     },
     {
       label: "FRAME 04 / 04 · 分支选项",
-      code: 'sensei: "等等，这些话爱丽丝是从哪学来的？！" | "……我当圣诞礼物，可以吗？"',
-      html: '<span class="kw">sensei</span>: "等等，这些话爱丽丝是从哪学来的？！" | "……我当圣诞礼物，可以吗？"'
+      code: 'choice: - "“等等，这些话爱丽丝是从哪学来的？！”" / - "“……我当圣诞礼物，可以吗？”"',
+      copy: 'choice:\n  - "“等等，这些话爱丽丝是从哪学来的？！”":\n    aris(00, Question): "诶？是商店街海报上写的呀。"\n  - "“……我当圣诞礼物，可以吗？”":\n    aris(03, Heart): "当然！除了[CALLNAME]，谁都不能胜任！"\nend choice',
+      html: '<span class="kw">choice</span>: - "“等等，这些话爱丽丝是从哪学来的？！”" / - "“……我当圣诞礼物，可以吗？”"'
     }
   ];
   const slides = Array.from(document.querySelectorAll(".stage-slide"));
@@ -3099,7 +3100,7 @@
     const info = SCENES[activeScene];
     metaLabel.textContent = info.label;
     scriptEl.innerHTML = info.html;
-    stageCopyBtn.setAttribute("data-copy", info.code);
+    stageCopyBtn.setAttribute("data-copy", info.copy || info.code);
   }
   function openActiveSceneLightbox() {
     const active = slides[activeScene];
@@ -3295,7 +3296,7 @@
     document.querySelectorAll("#page-assets img[data-src]").forEach(ensureImgLoaded);
   }
 
-  // ---------------- Page 5: Commands Console (23 Commands, Split move/pos) ----------------
+  // ---------------- Page 5: Commands Console (26 Commands) ----------------
   const CAT_LABELS = {
     char: "角色与对白",
     motion: "表情与动作",
@@ -3313,9 +3314,9 @@
     },
     {
       cat: "char",
-      code: 'aris(03, Heart, pos=f3): "台词内容"',
+      code: 'aris(03, Heart, pos=f3, tc): "台词内容"',
       copyText: 'aris(03, Heart, pos=f3): "台词内容"',
-      note: "对话简写：同一行里切换表情、弹出官方情绪气泡并安排站位，说话时会自动高亮当前角色、压暗其他人。"
+      note: "对话简写：同一行里切换表情、弹出官方情绪气泡、安排站位或加 <code>tc</code> 打字完立即继续；支持 <code>id1+id2:</code> / <code>all:</code> 齐声发言与 <code>[ruby=注音]本体[/ruby]</code> 行内注音。"
     },
     {
       cat: "char",
@@ -3325,15 +3326,21 @@
     },
     {
       cat: "char",
-      code: "s <id> move|movex <slot|x> <speed>",
-      copyText: "s aris move f3 28",
-      note: "平滑移动到目标槽位或坐标，<code>speed</code> 为移动速度；移离原槽后，新角色进入旧槽不会顶掉已移走角色。"
+      code: "s <id> move|movex <slot|x> [speed|<sec>s]",
+      copyText: "s aris move f3 0.6s",
+      note: "平滑移动到目标槽位或坐标；裸数字为速度（推荐 <code>20..35</code>），带 <code>s</code> 后缀为耗时（<code>0s</code> 瞬移），省略默认 <code>0.6s</code>；另支持 <code>s &lt;id&gt; movey</code>。移离原槽后，新角色进入旧槽不会顶掉已移走角色。"
     },
     {
       cat: "char",
       code: "s <id> pos <slot|x>",
       copyText: "s aris pos f3",
       note: "立即定位到指定槽位或坐标，无速度参数；定位到槽位时会同步应用该槽位的大小。"
+    },
+    {
+      cat: "char",
+      code: "s <id|all|front|back> hl <0..1>",
+      copyText: "s all hl 1",
+      note: "手动设置单人或全体/前排/后排亮度（<code>1.0</code> 为发言高亮，<code>0.41</code> 为听众压暗）；旁白与未绑定立绘的发言默认保持场上当前亮度不变。"
     },
     {
       cat: "char",
@@ -3351,7 +3358,7 @@
       cat: "motion",
       code: "s <id> emo <EmoticonName>",
       copyText: "s aris emo Heart",
-      note: "触发 20 种官方情绪气泡（<code>Heart</code>、<code>Respond</code>、<code>Sweat</code>、<code>Angry</code> 等），全部配套独立官方音效。"
+      note: "触发 20 种官方情绪气泡（<code>Heart</code>、<code>Respond</code>、<code>Sweat</code>、<code>Angry</code> 等），全部配套独立官方音效；气泡在等待与对白期间继续播放，同角色再触发会替换上一枚，其他角色独立计时。"
     },
     {
       cat: "motion",
@@ -3363,13 +3370,13 @@
       cat: "motion",
       code: "s <id> falldownL|falldownR [Auto]",
       copyText: "s aris falldownL",
-      note: "倒地默认留在场上保持末姿；加上 <code>Auto</code>（如 <code>falldownLAuto</code>）会在倒地播完后（约 <code>1.5s</code>）自动隐藏并复位。"
+      note: "倒地总长 <code>1.783s</code>，默认保持末姿留在场上；加上 <code>Auto</code>（如 <code>falldownLAuto</code> 或 <code>falldownL auto</code>）会在约第 92 帧（<code>1.533s</code>）自动隐藏并复位。"
     },
     {
       cat: "stage",
       code: "bg set <id> [sec] / bg fade <id> [sec=0.5]",
       copyText: "bg fade BG_ClassRoom 0.5",
-      note: "<code>bg set</code> 不写秒数时立刻切换；写上秒数或使用 <code>bg fade</code> 会平滑淡入新背景（默认 <code>0.5s</code>）。"
+      note: "<code>bg set</code> 省略秒数时瞬切；写秒数或使用 <code>bg fade</code> 会平滑交叉淡入（默认 <code>0.5s</code>）；另支持 <code>bg scroll</code> 等比滚动与 <code>bg reset</code> 复位。"
     },
     {
       cat: "stage",
@@ -3381,7 +3388,7 @@
       cat: "stage",
       code: "zmc [move|smooth|instant] <posX> <posY> [sizeX=3160] [sec=1.0]",
       copyText: "zmc smooth 0 0 2600 1.0",
-      note: "镜头推拉与缩放（以 <code>3160×2220</code> 画面坐标为准，<code>sizeX</code> 越小画面越近）；空格写法用秒，分号写法 <code>#zmc;...</code> 用毫秒。"
+      note: "仅对背景层推拉缩放（立绘不随动，<code>sizeX</code> 越小画面越近）；空格写法用秒，分号写法 <code>#zmc;...</code> 用毫秒；支持 <code>zmc reset</code>，不含 ZMC 的多行 <code>beat:</code> 与转场黑幕期会自动复位背景镜头。"
     },
     {
       cat: "stage",
@@ -3399,7 +3406,7 @@
       cat: "audio",
       code: "bgm set <id|官方数字ID> [fade [sec=0.8]]",
       copyText: "bgm set 10034 fade 0.8",
-      note: "换曲时默认先 <code>0.5s</code> 淡出旧曲再播新曲；写官方数字 ID（如 <code>bgm 10034</code>）会自动按循环点衔接。"
+      note: "换曲时默认先 <code>0.5s</code> 淡出旧曲，无自定义循环区间的新曲默认 <code>0.5s</code> 起播淡入，重复设置同一曲目保持进度；写官方数字 ID（如 <code>bgm 10034</code>）会自动按循环点衔接。"
     },
     {
       cat: "audio",
@@ -3427,21 +3434,33 @@
     },
     {
       cat: "flow",
-      code: 'choice / - "<选项>" / end choice',
-      copyText: 'choice\n- "选项一"\n  aris(01): "选择了第一个选项。"\n- "选项二"\n  aris(02): "选择了第二个选项。"\nend choice',
-      note: "多行分支选项块（也支持简写 <code>sensei: \"A\" | \"B\"</code>）。自动播放和导出视频时会按 <code>选项数 × 2s</code> 等待，导出默认隐藏倒计时环。"
+      code: 'choice: / - "<选项>": / end choice',
+      copyText: 'choice:\n  - "选项一":\n    aris(01): "选择了第一个选项。"\n  - "选项二":\n    aris(02): "选择了第二个选项。"\nend choice',
+      note: "多行分支选项块（也支持简写 <code>sensei: \"A\" | \"B\"</code>），可用 <code>choice(showscript=on|off):</code> 或 <code>option showscript on|off</code> 控制是否保留上一句对白（默认保留）；导出默认隐藏倒计时环。"
     },
     {
       cat: "flow",
-      code: 'banner2 "<章节>" "<副标题>" / nextepisode "<幕号>" "<标题>"',
+      code: 'question [id] "<标题>": / touch <x> <y> <w> <h>',
+      copyText: 'question aris "先调查哪里？":\n  [1] "控制台":\n    aris(01): "先看看控制台。"\n  [2] "门锁":\n    aris(02): "门锁有划痕。"\nend question',
+      note: "多选提问面板（自动记住已选组号并置灰）与舞台触摸热区交互（点击热区外继续等待，离线导出等待 <code>1s</code> 后推进）。"
+    },
+    {
+      cat: "flow",
+      code: 'st|stm|str [x] [y] [instant|serial|smooth] [size] "<文本>"',
+      copyText: 'stm 0 smooth 64 "无框居中大字"',
+      note: "10 槽并发无框屏幕字幕（左/中/右对齐），支持 <code>[ruby=注音]本体[/ruby]</code> 行内注音、<code>st fadeout</code> 平滑淡出与 <code>st clear</code> 立即清空。"
+    },
+    {
+      cat: "flow",
+      code: 'banner2 "<章节>" "<副标题>" / nextepisode "<幕号>" "<标题>" [bg=<id>]',
       copyText: 'banner2 "第一章" "副标题"',
-      note: "章节标题卡（<code>3.0s</code> 停留后 <code>0.5s</code> 淡出）与下一幕过场卡（<code>3.35s</code> 自动开合黑幕衔接）。"
+      note: "章节标题卡（<code>3.0s</code> 停留后 <code>0.5s</code> 淡出，激活首帧对当前舞台做静态毛玻璃抓拍）与下一幕过场卡（<code>3.35s</code> 自动黑幕开合，支持可选 <code>bg=</code> 预览图）。"
     },
     {
       cat: "flow",
-      code: 'end continue / end finish "<标题>" [extended]',
+      code: 'end continue / end finish "<标题>" [extended] / end clear',
       copyText: 'end finish "完"',
-      note: "结局过场画面：<code>continue</code> 共 <code>3.0s</code>；<code>finish</code> 默认 <code>4.167s</code>（加 <code>extended</code> 延长至 <code>6.300s</code>），纯黑时自动隐藏顶栏。"
+      note: "结局过场：<code>continue</code> 共 <code>3.0s</code>；<code>finish</code> 默认 <code>4.167s</code>（加 <code>extended</code> 延长至 <code>6.300s</code>，支持 <code>keepbgm</code> / <code>mute</code>），纯黑时自动隐藏顶栏；同分支紧接 <code>end clear</code> 可在片尾动画后恢复剧情。"
     }
   ];
 
